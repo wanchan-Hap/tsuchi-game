@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>土の声を、きく</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f4f6f2;
+  color: #333;
+  padding: 20px;
+  line-height: 1.8;
+}
+#game {
+  max-width: 480px;
+  margin: auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+}
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  background: #cfe3d4;
+}
+button:hover {
+  background: #b7d6c0;
+}
+</style>
+</head>
+<body>
+
+<div id="game"></div>
+
+<script>
+const game = document.getElementById("game");
+
+function show(text, buttons=[]) {
+  game.innerHTML = `<p>${text.replace(/\n/g,"<br>")}</p>`;
+  buttons.forEach(b=>{
+    const btn = document.createElement("button");
+    btn.textContent = b.label;
+    btn.onclick = b.action;
+    game.appendChild(btn);
+  });
+}
+
+show(
+"こんにちは。\n今日は、この畑を一緒に見てみようか。\n\n「うまく育てる」よりも、\n“今どう感じてるか”を、土に聞く時間。",
+[
+ {label:"畑を見る", action:step1}
+]
+);
+
+function step1(){
+show(
+"表面は少しかたい。\n色は、ところどころ薄い。\n生きものの気配は、あまりない。\n\n理由は、ひとつじゃない。",
+[
+ {label:"次へ", action:choice1}
+]
+);
+}
+
+function choice1(){
+show(
+"最初に、どうする？",
+[
+ {label:"すぐに肥料を入れる", action:()=>result1("A")},
+ {label:"土を触って様子を見る", action:()=>result1("B")},
+ {label:"落ち葉や草を集める", action:()=>result1("C")}
+]
+);
+}
+
+function result1(c){
+let text="";
+if(c==="A") text="肥料が入った土は、少し重たそう。\n表面は変わらないけれど、\n土の中で、分解が始まった気配がある。";
+if(c==="B") text="手に伝わる感触。\nかたいところと、やわらかいところが混ざっている。\n土が、場所ごとに違う表情をしている。";
+if(c==="C") text="落ち葉の下は、少ししっとり。\n小さな虫が、さっと隠れた。";
+show(text+"\n\nうん、ちゃんと反応してるね。",[ {label:"次へ", action:choice2} ]);
+}
+
+function choice2(){
+show(
+"1週間後。\n次はどうする？",
+[
+ {label:"もう一度しっかり耕す", action:()=>result2("A")},
+ {label:"何もせず待つ", action:()=>result2("B")},
+ {label:"水の通り道を整える", action:()=>result2("C")}
+]
+);
+}
+
+function result2(c){
+let text="";
+if(c==="A") text="土は細かくなった。\nでも、空気の通り道が減ったようにも見える。";
+if(c==="B") text="表面は変わらない。\nけれど、昨日より水分がなじんだ色に見える。";
+if(c==="C") text="水がゆっくり流れていく。\n土の中に、空気の通り道ができた。";
+show(text+"\n\n急がなくて大丈夫。",[ {label:"次へ", action:choice3} ]);
+}
+
+function choice3(){
+show(
+"季節の変わり目。\n最後に選ぶのは？",
+[
+ {label:"追肥する", action:()=>result3("A")},
+ {label:"土を休ませる", action:()=>result3("B")},
+ {label:"草を残して活かす", action:()=>result3("C")}
+]
+);
+}
+
+function result3(c){
+let text="";
+if(c==="A") text="栄養は増えたけど、\nまだ使い切れなかった栄養分が、土の中に残っている。";
+if(c==="B") text="目立った変化はない。\nでも、静かで安定した状態が続いている。";
+if(c==="C") text="草の根が、土をゆるめている。\n表面に、やわらかさが戻った。";
+show(
+text+
+"\n\n「今日の畑は、これでいい。」\n\n土づくりは、\n何を足すかより、\nどう待つかが大事な時もある。",
+[
+ {label:"もう一度最初から", action:()=>location.reload()}
+]
+);
+}
+</script>
+
+</body>
+</html>
